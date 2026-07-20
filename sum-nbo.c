@@ -13,6 +13,7 @@ static int read_file(const char *file_name, uint32_t *value)
 
     size_t read_size = fread(&network_value, 1, sizeof(network_value), file);
     if (read_size != sizeof(network_value)) {
+        fprintf(stderr, "file size is unavailable (required 4 bytes)")
         fclose(file);
         return -1;
     }
